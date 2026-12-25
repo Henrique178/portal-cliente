@@ -1,0 +1,24 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Empresas', ~{::section})}">
+<section>
+    <div class="titulo">
+        <h1>Empresas</h1>
+        <a class="botao" th:if="${logado.administrador}" th:href="@{/empresas/nova}">Nova empresa</a>
+    </div>
+    <p th:if="${empresas.empty}"
+       th:text="${logado.administrador ? 'Nenhuma empresa cadastrada ainda.'
+                                       : 'Nenhuma empresa liberada para você. Fale com o escritório.'}"></p>
+    <div class="tabela" th:unless="${empresas.empty}">
+        <table>
+            <thead><tr><th>Razão social</th><th>CNPJ</th><th>Regime</th><th>Situação</th></tr></thead>
+            <tbody>
+            <tr th:each="e : ${empresas}">
+                <td><a th:href="@{/empresas/{id}(id=${e.id})}" th:text="${e.razaoSocial}"></a></td>
+                <td th:text="${e.cnpjFormatado}"></td>
+                <td th:text="${e.regime.descricao}"></td>
+                <td th:text="${e.ativa ? 'Ativa' : 'Inativa'}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</html>

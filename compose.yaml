@@ -1,0 +1,23 @@
+# Serviços para desenvolvimento local. Não usar em produção.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: portal
+      POSTGRES_DB: portal
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-dados:/var/lib/postgresql/data
+      - ./docker/criar-banco-de-testes.sql:/docker-entrypoint-initdb.d/criar-banco-de-testes.sql:ro
+
+  # Recebe os e-mails enviados em desenvolvimento: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  postgres-dados:

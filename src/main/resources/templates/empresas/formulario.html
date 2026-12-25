@@ -1,0 +1,30 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina(${id == null ? 'Nova empresa' : 'Editar empresa'}, ~{::section})}">
+<section class="cartao">
+    <h1 th:text="${id == null ? 'Nova empresa' : 'Editar empresa'}"></h1>
+    <form th:action="${id == null} ? @{/empresas} : @{/empresas/{id}(id=${id})}" th:object="${form}" method="post">
+        <label for="cnpj">CNPJ</label>
+        <input id="cnpj" th:field="*{cnpj}" maxlength="18" required th:readonly="${id != null}">
+        <small class="falha" th:errors="*{cnpj}"></small>
+        <label for="razaoSocial">Razão social</label>
+        <input id="razaoSocial" th:field="*{razaoSocial}" maxlength="200" required>
+        <small class="falha" th:errors="*{razaoSocial}"></small>
+        <label for="regime">Regime tributário</label>
+        <select id="regime" th:field="*{regime}" required>
+            <option value="">Escolha</option>
+            <option th:each="r : ${regimes}" th:value="${r}" th:text="${r.descricao}"></option>
+        </select>
+        <small class="falha" th:errors="*{regime}"></small>
+        <fieldset>
+            <legend>Setores contratados</legend>
+            <label class="opcao" th:each="s : ${todosSetores}">
+                <input type="checkbox" th:field="*{setorIds}" th:value="${s.id}"> <span th:text="${s.nome}"></span>
+            </label>
+        </fieldset>
+        <small class="falha" th:errors="*{setorIds}"></small>
+        <label class="opcao"><input type="checkbox" th:field="*{ativa}"> Empresa ativa</label>
+        <button>Salvar</button>
+    </form>
+    <p><a th:href="${id == null} ? @{/empresas} : @{/empresas/{id}(id=${id})}">Voltar</a></p>
+</section>
+</html>

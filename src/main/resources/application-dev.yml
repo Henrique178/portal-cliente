@@ -1,0 +1,28 @@
+# Desenvolvimento local, junto com compose.yaml. Nada aqui serve para produção.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/portal
+    username: portal
+    password: portal
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      "[mail.smtp.auth]": false
+      "[mail.smtp.starttls.required]": false
+  thymeleaf:
+    cache: false
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+portal:
+  url-base: http://localhost:8080
+  chave-criptografia: ZGVzZW52b2x2aW1lbnRvLWxvY2FsLTMyLWJ5dGVzISE=
+  email-remetente: portal@localhost
+  admin-inicial:
+    nome: Administrador
+    email: admin@localhost.dev

@@ -1,0 +1,84 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina(${empresa.razaoSocial}, ~{::section})}">
+<section>
+    <div class="titulo">
+        <h1 th:text="${empresa.razaoSocial}"></h1>
+        <a class="botao" th:if="${logado.administrador}" th:href="@{/empresas/{id}/editar(id=${empresa.id})}">Editar</a>
+    </div>
+    <dl>
+        <dt>CNPJ</dt><dd th:text="${empresa.cnpjFormatado}"></dd>
+        <dt>Regime</dt><dd th:text="${empresa.regime.descricao}"></dd>
+        <dt>Situação</dt><dd th:text="${empresa.ativa ? 'Ativa' : 'Inativa'}"></dd>
+        <dt th:text="${logado.administrador ? 'Setores contratados' : 'Seus setores'}"></dt>
+        <dd><span class="etiqueta" th:each="s : ${setores}" th:text="${s.nome}"></span></dd>
+    </dl>
+
+    <th:block th:if="${logado.administrador}">
+        <h2>Carteira</h2>
+        <p>Quem do escritório atende esta empresa, em cada setor.</p>
+        <div class="tabela" th:unless="${carteira.empty}">
+            <table>
+                <thead><tr><th>Setor</th><th>Colaborador</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${carteira}">
+                    <td th:text="${c.setor.nome}"></td>
+                    <td th:text="${c.colaborador.nome}"></td>
+                    <td class="acao"><form method="post"
+                        th:action="@{/empresas/{e}/carteira/{c}/remocao(e=${empresa.id},c=${c.id})}">
+                        <button class="discreto">Remover</button></form></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <form class="linha" method="post" th:action="@{/empresas/{e}/carteira(e=${empresa.id})}">
+            <label>Colaborador
+                <select name="colaboradorId" required>
+                    <option value="">Escolha</option>
+                    <option th:each="u : ${colaboradores}" th:value="${u.id}" th:text="${u.nome}"></option>
+                </select></label>
+            <label>Setor
+                <select name="setorId" required>
+                    <option value="">Escolha</option>
+                    <option th:each="s : ${setores}" th:value="${s.id}" th:text="${s.nome}"></option>
+                </select></label>
+            <button class="secundario">Incluir na carteira</button>
+        </form>
+
+        <h2>Usuários do cliente</h2>
+        <p>O gestor vê todos os setores contratados; o usuário, só os setores marcados.</p>
+        <div class="tabela" th:unless="${vinculos.empty}">
+            <table>
+                <thead><tr><th>Nome</th><th>Papel</th><th>Setores</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="v : ${vinculos}">
+                    <td th:text="${v.usuario.nome}"></td>
+                    <td th:text="${v.papel.descricao}"></td>
+                    <td><span th:if="${v.papel.name() == 'GESTOR'}">Todos</span>
+                        <span class="etiqueta" th:each="s : ${v.setoresLiberados}" th:text="${s.nome}"></span></td>
+                    <td class="acao"><form method="post"
+                        th:action="@{/empresas/{e}/vinculos/{v}/remocao(e=${empresa.id},v=${v.id})}">
+                        <button class="discreto">Remover</button></form></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <form class="linha" method="post" th:action="@{/empresas/{e}/vinculos(e=${empresa.id})}">
+            <label>Cliente
+                <select name="usuarioId" required>
+                    <option value="">Escolha</option>
+                    <option th:each="u : ${clientes}" th:value="${u.id}" th:text="${u.nome}"></option>
+                </select></label>
+            <label>Papel
+                <select name="papel" required>
+                    <option value="">Escolha</option>
+                    <option th:each="p : ${papeis}" th:value="${p}" th:text="${p.descricao}"></option>
+                </select></label>
+            <fieldset>
+                <legend>Setores (papel Usuário)</legend>
+                <label class="opcao" th:each="s : ${setores}">
+                    <input type="checkbox" name="setorIds" th:value="${s.id}"> <span th:text="${s.nome}"></span></label>
+            </fieldset>
+            <button class="secundario">Vincular cliente</button>
+        </form>
+    </th:block>
+</section>
+</html>

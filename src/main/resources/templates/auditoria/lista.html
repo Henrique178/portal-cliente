@@ -1,0 +1,50 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Auditoria', ~{::section})}">
+<section>
+    <div class="titulo">
+        <h1>Auditoria</h1>
+        <form method="post" th:action="@{/auditoria/verificacao}">
+            <button class="secundario">Verificar integridade</button>
+        </form>
+    </div>
+    <form class="linha" method="get" th:action="@{/auditoria}">
+        <label>De <input type="date" name="de" th:value="${filtro.de}"></label>
+        <label>Até <input type="date" name="ate" th:value="${filtro.ate}"></label>
+        <label>Empresa
+            <select name="empresaId">
+                <option value="">Todas</option>
+                <option th:each="e : ${empresas}" th:value="${e.id}" th:text="${e.razaoSocial}"
+                        th:selected="${e.id == filtro.empresaId}"></option>
+            </select></label>
+        <label>Usuário
+            <select name="usuarioId">
+                <option value="">Todos</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome}"
+                        th:selected="${u.id == filtro.usuarioId}"></option>
+            </select></label>
+        <button>Filtrar</button>
+    </form>
+    <p th:if="${eventos.empty}">Nenhum evento encontrado.</p>
+    <div class="tabela" th:unless="${eventos.empty}">
+        <table>
+            <thead><tr><th>Nº</th><th>Quando</th><th>Quem</th><th>Ação</th><th>Empresa</th><th>Registro</th>
+                <th>Detalhe</th><th>IP</th></tr></thead>
+            <tbody>
+            <tr th:each="e : ${eventos}">
+                <td th:text="${e.id}"></td>
+                <td class="fixo" th:text="${@formatador.dataHora(e.ocorridoEm)}"></td>
+                <td th:text="${e.usuario ?: '—'}"></td>
+                <td th:text="${e.acao.descricao}"></td>
+                <td th:text="${e.empresa ?: '—'}"></td>
+                <td class="fixo" th:text="${e.entidadeId == null ? '—' : e.entidade + ' ' + e.entidadeId}"></td>
+                <td th:text="${e.detalhe}"></td>
+                <td th:text="${e.ip}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="paginas" th:with="f=${filtro}">
+        <a th:if="${pagina > 0}" th:href="@{/auditoria(pagina=${pagina - 1},de=${f.de},ate=${f.ate},empresaId=${f.empresaId},usuarioId=${f.usuarioId})}">Mais recentes</a>
+        <a th:if="${temMais}" th:href="@{/auditoria(pagina=${pagina + 1},de=${f.de},ate=${f.ate},empresaId=${f.empresaId},usuarioId=${f.usuarioId})}">Mais antigos</a>
+    </p>
+</section>
+</html>
