@@ -1,0 +1,19 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Ativar segundo fator', ~{::section})}">
+<section class="cartao">
+    <h1>Ative o segundo fator</h1>
+    <ol>
+        <li>Instale um app autenticador no celular, como Google Authenticator ou Microsoft Authenticator.</li>
+        <li>No app, leia este QR code.</li>
+    </ol>
+    <div class="qrcode" th:utext="${configuracao.qrCodeSvg}"></div>
+    <details>
+        <summary>Não consigo ler o QR code</summary>
+        <p>Digite esta chave no app: <code th:text="${configuracao.segredo}"></code></p>
+    </details>
+    <form th:action="@{/2fa/configurar}" method="post">
+        <label for="codigo">Código de 6 dígitos mostrado no app</label>
+        <input id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" required>
+        <button>Ativar</button>
+    </form>
+</section>
+</html>

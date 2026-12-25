@@ -1,0 +1,16 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Criar senha', ~{::section})}">
+<section class="cartao">
+    <h1>Criar senha</h1>
+    <form th:if="${valido}" th:action="@{/senha}" method="post">
+        <input type="hidden" name="token" th:value="${token}">
+        <label for="senha">Nova senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="new-password" minlength="12" required autofocus
+               aria-describedby="regra">
+        <small id="regra">Pelo menos 12 caracteres, com letras e números ou símbolos.</small>
+        <label for="confirmacao">Repita a senha</label>
+        <input id="confirmacao" name="confirmacao" type="password" autocomplete="new-password" required>
+        <button>Salvar senha</button>
+    </form>
+    <p th:unless="${valido}">Este link não vale mais. <a th:href="@{/esqueci-senha}">Peça um novo link</a>.</p>
+</section>
+</html>

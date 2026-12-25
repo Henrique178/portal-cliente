@@ -1,0 +1,24 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Usuário', ~{::section})}">
+<section class="cartao" th:with="proprio=${usuario.id == logado.id}">
+    <h1 th:text="${usuario.nome}"></h1>
+    <p><span th:text="${usuario.email}"></span> · <span th:text="${usuario.perfil.descricao}"></span></p>
+    <form th:action="@{/usuarios/{id}(id=${usuario.id})}" th:object="${form}" method="post">
+        <label for="nome">Nome</label>
+        <input id="nome" th:field="*{nome}" maxlength="120" required>
+        <small class="falha" th:errors="*{nome}"></small>
+        <label class="opcao" th:unless="${proprio}"><input type="checkbox" th:field="*{ativo}"> Acesso ativo</label>
+        <button>Salvar</button>
+    </form>
+    <form th:if="${usuario.convitePendente and usuario.ativo}" method="post"
+          th:action="@{/usuarios/{id}/convite(id=${usuario.id})}">
+        <button class="secundario">Reenviar convite</button>
+    </form>
+    <form th:if="${usuario.mfaAtivo and !proprio}" method="post"
+          th:action="@{/usuarios/{id}/2fa/reinicio(id=${usuario.id})}">
+        <p>Se a pessoa perdeu o celular e os códigos de recuperação, reinicie o segundo fator.
+            Confirme antes, por telefone, que o pedido é dela.</p>
+        <button class="secundario">Reiniciar segundo fator</button>
+    </form>
+    <p><a th:href="@{/usuarios}">Voltar</a></p>
+</section>
+</html>

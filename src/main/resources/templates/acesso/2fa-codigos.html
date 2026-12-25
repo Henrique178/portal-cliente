@@ -1,0 +1,11 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Códigos de recuperação', ~{::section})}">
+<section class="cartao">
+    <h1>Guarde seus códigos de recuperação</h1>
+    <p>O segundo fator está ativo. Se você perder o celular, cada código abaixo permite entrar uma vez.
+        <strong>Eles não serão mostrados de novo.</strong></p>
+    <ul class="codigos">
+        <li th:each="codigo : ${codigos}"><code th:text="${codigo}"></code></li>
+    </ul>
+    <p><a class="botao" th:href="@{/}">Já guardei, continuar</a></p>
+</section>
+</html>

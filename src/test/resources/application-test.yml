@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${PORTAL_TEST_DB_URL:jdbc:postgresql://localhost:5432/portal_test}
+    username: portal
+    password: portal
+  mail:
+    host: localhost
+portal:
+  url-base: http://portal.teste
+  chave-criptografia: ZGVzZW52b2x2aW1lbnRvLWxvY2FsLTMyLWJ5dGVzISE=
+  email-remetente: portal@portal.teste
+  admin-inicial:
+    email: ""

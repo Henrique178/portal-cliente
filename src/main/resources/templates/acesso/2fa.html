@@ -1,0 +1,11 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Segundo fator', ~{::section})}">
+<section class="cartao">
+    <h1>Confirme que é você</h1>
+    <p>Digite o código de 6 dígitos do app autenticador. Sem o celular, use um dos códigos de recuperação.</p>
+    <form th:action="@{/2fa}" method="post">
+        <label for="codigo">Código</label>
+        <input id="codigo" name="codigo" autocomplete="one-time-code" required autofocus>
+        <button>Confirmar</button>
+    </form>
+</section>
+</html>

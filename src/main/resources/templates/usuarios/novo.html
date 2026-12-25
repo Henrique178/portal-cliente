@@ -1,0 +1,23 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Novo usuário', ~{::section})}">
+<section class="cartao">
+    <h1>Novo usuário</h1>
+    <p>A pessoa recebe um convite por e-mail e cria a própria senha.</p>
+    <form th:action="@{/usuarios}" th:object="${form}" method="post">
+        <label for="nome">Nome</label>
+        <input id="nome" th:field="*{nome}" maxlength="120" required>
+        <small class="falha" th:errors="*{nome}"></small>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" th:field="*{email}" maxlength="254" required>
+        <small class="falha" th:errors="*{email}"></small>
+        <label for="perfil">Perfil</label>
+        <select id="perfil" th:field="*{perfil}" required>
+            <option value="">Escolha</option>
+            <option th:each="p : ${perfis}" th:value="${p}" th:text="${p.descricao}"></option>
+        </select>
+        <small class="falha" th:errors="*{perfil}"></small>
+        <small>O perfil não muda depois. Para clientes, a empresa e o papel são definidos na tela da empresa.</small>
+        <button>Criar e enviar convite</button>
+    </form>
+    <p><a th:href="@{/usuarios}">Voltar</a></p>
+</section>
+</html>

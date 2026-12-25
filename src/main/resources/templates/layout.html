@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" th:fragment="pagina(titulo, conteudo)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Portal do Cliente'">Portal do Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+</head>
+<body>
+<header class="topo">
+    <a class="marca" th:href="@{/}">Portal do Cliente</a>
+    <nav th:if="${logado != null}">
+        <a th:href="@{/empresas}">Empresas</a>
+        <a th:if="${logado.administrador}" th:href="@{/usuarios}">Usuários</a>
+        <a th:if="${logado.administrador}" th:href="@{/auditoria}">Auditoria</a>
+    </nav>
+    <div class="conta" th:if="${logado != null}">
+        <span th:text="${logado.nome}">Nome</span>
+        <a th:unless="${logado.mfaExigido}" th:href="@{/2fa/configurar}">Ativar segundo fator</a>
+        <form th:action="@{/sair}" method="post"><button class="discreto">Sair</button></form>
+    </div>
+</header>
+<main>
+    <p class="aviso sucesso" role="status" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="aviso erro" role="alert" th:if="${erro}" th:text="${erro}"></p>
+    <th:block th:replace="${conteudo}"/>
+</main>
+</body>
+</html>

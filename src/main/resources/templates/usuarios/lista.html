@@ -1,0 +1,22 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Usuários', ~{::section})}">
+<section>
+    <div class="titulo">
+        <h1>Usuários</h1>
+        <a class="botao" th:href="@{/usuarios/novo}">Novo usuário</a>
+    </div>
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Situação</th><th>Segundo fator</th></tr></thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td><a th:href="@{/usuarios/{id}(id=${u.id})}" th:text="${u.nome}"></a></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.perfil.descricao}"></td>
+                <td th:text="${!u.ativo ? 'Inativo' : (u.convitePendente ? 'Convite pendente' : 'Ativo')}"></td>
+                <td th:text="${u.mfaAtivo ? 'Ativo' : 'Não ativado'}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</html>

@@ -1,0 +1,17 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Entrar', ~{::section})}">
+<section class="cartao">
+    <h1>Entrar</h1>
+    <p class="aviso erro" role="alert" th:if="${param.erro}">E-mail ou senha inválidos, ou acesso bloqueado por
+        excesso de tentativas. Depois de 5 erros, aguarde 15 minutos.</p>
+    <p class="aviso" role="status" th:if="${param.saiu}">Você saiu do portal.</p>
+    <p class="aviso" role="status" th:if="${param.encerrada}">Sua sessão foi encerrada. Entre de novo.</p>
+    <form th:action="@{/login}" method="post">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required autofocus>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        <button>Entrar</button>
+    </form>
+    <p><a th:href="@{/esqueci-senha}">Esqueci minha senha</a></p>
+</section>
+</html>
